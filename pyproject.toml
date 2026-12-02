@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-rag-hub"
+version = "0.1.0"
+description = "Local-first, general purpose RAG collection and management server (Windows friendly, Korean UI)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Local RAG Hub contributors" }]
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn>=0.27,<1.0",
+    "httpx>=0.26,<1.0",
+    "mcp>=1.25,<3",
+    "tzdata>=2024.1,<2028",
+]
+
+[project.optional-dependencies]
+auth = ["argon2-cffi>=23.1,<26"]
+auth-alternate = ["cryptography>=45,<51"]
+pdf = ["pypdf>=4.0,<8"]
+sftp = ["paramiko>=3.4,<5"]
+browser = ["playwright>=1.40,<2"]
+chroma = ["chromadb>=1.0,<2"]
+embeddings = ["sentence-transformers>=2.7,<6"]
+hwp = ["olefile>=0.46,<1"]
+dev = ["pytest>=8,<10", "pypdf>=4.0,<8", "playwright>=1.40,<2"]
+all = ["argon2-cffi>=23.1,<26", "pypdf>=4.0,<8", "paramiko>=3.4,<5", "playwright>=1.40,<2", "olefile>=0.46,<1"]
+
+[project.scripts]
+raghub = "local_rag_hub.cli:main"
+local-rag-hub = "local_rag_hub.cli:main"
+local-rag-hub-mcp = "local_rag_hub.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+local_rag_hub = ["ui/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = [
+    "live: starts a real server process on a temporary port",
+]

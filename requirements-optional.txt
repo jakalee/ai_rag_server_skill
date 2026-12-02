@@ -1,0 +1,7 @@
+# Optional features. Install only what you need (see README). Missing packages show as "not active" in the UI.
+pypdf>=4.0,<8
+paramiko>=3.4,<5
+playwright>=1.40,<2
+olefile>=0.46,<1
+chromadb>=1.0,<2
+sentence-transformers>=2.7,<6

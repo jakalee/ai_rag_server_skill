@@ -1,0 +1,296 @@
+==============================================================================
+[2026-12-02T03:32:53] RED  slice=s1-config-security-credentials  pytest_exit=2
+args: tests/test_security.py
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_security.py ___________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_security.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_security.py:8: in <module>
+    from local_rag_hub import security
+E   ImportError: cannot import name 'security' from 'local_rag_hub' (unknown location)
+=========================== short test summary info ===========================
+ERROR tests/test_security.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+==============================================================================
+[2026-12-02T03:34:47] RED  slice=s2-db-sources-collections  pytest_exit=2
+args: tests/test_store.py
+
+=================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_store.py _____________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_store.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_store.py:9: in <module>
+    from local_rag_hub.db import Database
+E   ModuleNotFoundError: No module named 'local_rag_hub.db'
+=========================== short test summary info ===========================
+ERROR tests/test_store.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+==============================================================================
+[2026-12-02T03:36:45] RED  slice=s3-parsing-chunking-embedding-verification  pytest_exit=2
+args: tests/test_parsing.py
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_parsing.py ____________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_parsing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_parsing.py:8: in <module>
+    from local_rag_hub import parsers
+E   ImportError: cannot import name 'parsers' from 'local_rag_hub' (<PROJECT_ROOT>\src\local_rag_hub\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_parsing.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.18s
+==============================================================================
+[2026-12-02T03:40:35] RED  slice=s4-connectors  pytest_exit=2
+args: tests/test_connectors.py
+
+=================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_connectors.py __________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_connectors.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connectors.py:13: in <module>
+    from local_rag_hub.connectors import capabilities, get_connector
+E   ImportError: cannot import name 'capabilities' from 'local_rag_hub.connectors' (unknown location)
+=========================== short test summary info ===========================
+ERROR tests/test_connectors.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.31s
+==============================================================================
+[2026-12-02T03:45:24] RED  slice=s5-pipeline-search  pytest_exit=2
+args: tests/test_pipeline_search.py
+
+=================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_pipeline_search.py ________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_pipeline_search.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_pipeline_search.py:16: in <module>
+    from local_rag_hub.pipeline import IndexPipeline, NullHooks
+E   ModuleNotFoundError: No module named 'local_rag_hub.pipeline'
+=========================== short test summary info ===========================
+ERROR tests/test_pipeline_search.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.32s
+==============================================================================
+[2026-12-02T03:48:09] RED  slice=s6-jobs-logs-schedules  pytest_exit=2
+args: tests/test_jobs.py
+
+=================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_jobs.py _____________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_jobs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_jobs.py:14: in <module>
+    from local_rag_hub.errors import AuthError, ConnectorError
+E   ImportError: cannot import name 'AuthError' from 'local_rag_hub.errors' (<PROJECT_ROOT>\src\local_rag_hub\errors.py)
+=========================== short test summary info ===========================
+ERROR tests/test_jobs.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.34s
+==============================================================================
+[2026-12-02T03:59:16] RED  slice=s6b-redact-regex-performance  pytest_exit=1
+args: tests/test_security.py::test_redact_text_is_linear_on_long_input
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: redact_text too slow for 60000 chars
+    assert (1796151556.425185 - 1796151535.7558885) < 2.0
+     +  where 1796151556.425185 = <built-in function time>()
+     +    where <built-in function time> = <module 'time' (built-in)>.time
+<PROJECT_ROOT>\tests\test_security.py:162: AssertionError: redact_text too slow for 60000 chars
+=========================== short test summary info ===========================
+FAILED tests/test_security.py::test_redact_text_is_linear_on_long_input - Ass...
+1 failed in 20.72s
+==============================================================================
+[2026-12-02T04:00:26] RED  slice=s7-notifications  pytest_exit=2
+args: tests/test_notifications.py
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_notifications.py _________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_notifications.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_notifications.py:13: in <module>
+    from local_rag_hub.notifications import ChannelRepo, NotificationService, build_payload
+E   ModuleNotFoundError: No module named 'local_rag_hub.notifications'
+=========================== short test summary info ===========================
+ERROR tests/test_notifications.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.28s
+==============================================================================
+[2026-12-02T04:03:59] RED  slice=s8-api-ui  pytest_exit=2
+args: tests/test_api.py
+
+=================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_api.py ______________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_api.py:10: in <module>
+    from local_rag_hub.app import create_app
+E   ModuleNotFoundError: No module named 'local_rag_hub.app'
+=========================== short test summary info ===========================
+ERROR tests/test_api.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.66s
+==============================================================================
+[2026-12-02T04:08:54] RED  slice=s9-cli-mcp  pytest_exit=2
+args: tests/test_cli_mcp.py
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_cli_mcp.py ____________________
+ImportError while importing test module '<PROJECT_ROOT>\tests\test_cli_mcp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_cli_mcp.py:12: in <module>
+    from local_rag_hub import cli, mcp_server
+E   ImportError: cannot import name 'cli' from 'local_rag_hub' (<PROJECT_ROOT>\src\local_rag_hub\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_cli_mcp.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.59s
+==============================================================================
+[2026-12-02T04:10:45] RED  slice=s10-skill-scripts-docs  pytest_exit=1
+args: tests/test_package_hygiene.py
+    assert False
+     +  where False = is_file()
+     +    where is_file = WindowsPath('<PROJECT_ROOT>/scripts/register_task.ps1').is_file
+<PROJECT_ROOT>\tests\test_package_hygiene.py:70: AssertionError: register_task.ps1
+E   AssertionError: install_skill.ps1
+    assert False
+     +  where False = is_file()
+     +    where is_file = WindowsPath('<PROJECT_ROOT>/scripts/install_skill.ps1').is_file
+<PROJECT_ROOT>\tests\test_package_hygiene.py:70: AssertionError: install_skill.ps1
+E   FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\install.cmd'
+<PYTHON_HOME>\Lib\pathlib\__init__.py:771: FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\install.cmd'
+E   FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\install.ps1'
+<PYTHON_HOME>\Lib\pathlib\__init__.py:771: FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\install.ps1'
+E   FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\register_task.ps1'
+<PYTHON_HOME>\Lib\pathlib\__init__.py:771: FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\scripts\\register_task.ps1'
+E   AssertionError: Windows PowerShell
+      Copyright (C) Microsoft Corporation. All rights reserved.
+
+      새로운 크로스 플랫폼 PowerShell 사용 https://aka.ms/pscore6
+
+      -File 매개 변수에 대한 인수 '<PROJECT_ROOT>\scripts\register_task.ps1'이(가) 없습니다. 기존 '.ps1' 파일의 경로를 -File 매개 변수의 인수로 제공하십시오.
+
+    assert 4294770688 == 0
+     +  where 4294770688 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE', '-NoProfile', '-NonInteractiv... 대한 인수 '<PROJECT_ROOT>\\scripts\\register_task.ps1'이(가) 없습니다. 기존 '.ps1' 파일의 경로를 -File 매개 변수의 인수로 제공하십시오.\n").returncode
+<PROJECT_ROOT>\tests\test_package_hygiene.py:103: AssertionError: Windows PowerShell
+E   assert (4294770688 == 0)
+     +  where 4294770688 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE', '-NoProfile', '-NonInteractiv... 대한 인수 '<PROJECT_ROOT>\\scripts\\install_skill.ps1'이(가) 없습니다. 기존 '.ps1' 파일의 경로를 -File 매개 변수의 인수로 제공하십시오.\n").returncode
+<PROJECT_ROOT>\tests\test_package_hygiene.py:114: assert (4294770688 == 0)
+E   FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\README.md'
+<PYTHON_HOME>\Lib\pathlib\__init__.py:771: FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\README.md'
+E   AssertionError: assert False
+     +  where False = is_file()
+     +    where is_file = ((WindowsPath('<PROJECT_ROOT>') / 'docs') / 'dify.md').is_file
+<PROJECT_ROOT>\tests\test_package_hygiene.py:140: AssertionError: assert False
+E   FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\requirements.txt'
+<PYTHON_HOME>\Lib\pathlib\__init__.py:771: FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>\\requirements.txt'
+E   AssertionError: ['tests\\test_cli_mcp.py: mustang', 'tests\\test_connectors.py: 192\\.168\\.\\d+\\.\\d+', 'tests\\test_security.py: 192\\.168\\.\\d+\\.\\d+']
+    assert not ['tests\\test_cli_mcp.py: mustang', 'tests\\test_connectors.py: 192\\.168\\.\\d+\\.\\d+', 'tests\\test_security.py: 192\\.168\\.\\d+\\.\\d+']
+<PROJECT_ROOT>\tests\test_package_hygiene.py:186: AssertionError: ['tests\\test_cli_mcp.py: mustang', 'tests\\test_connectors.py: 192\\.168\\.\\d+\\.\\d+', 'tests\\test_security.py: 192\\.168\\.\\d+\\.\\d+']
+=========================== short test summary info ===========================
+FAILED tests/test_package_hygiene.py::test_skill_frontmatter_and_size - FileN...
+FAILED tests/test_package_hygiene.py::test_skill_covers_required_topics - Fil...
+FAILED tests/test_package_hygiene.py::test_skill_references_and_script_exist
+FAILED tests/test_package_hygiene.py::test_client_script_help_and_no_third_party_imports
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[install.ps1]
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[start.ps1]
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[stop.ps1]
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[health_check.ps1]
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[register_task.ps1]
+FAILED tests/test_package_hygiene.py::test_powershell_scripts_parse[install_skill.ps1]
+FAILED tests/test_package_hygiene.py::test_cmd_wrappers_exist_and_use_safe_flags
+FAILED tests/test_package_hygiene.py::test_scripts_block_pythonpath_leak_and_use_port_8792
+FAILED tests/test_package_hygiene.py::test_register_task_script_does_not_register_unless_asked
+FAILED tests/test_package_hygiene.py::test_register_task_writes_xml_without_registering
+FAILED tests/test_package_hygiene.py::test_install_skill_previews_then_copies_and_never_overwrites
+FAILED tests/test_package_hygiene.py::test_readme_is_korean_and_complete - Fi...
+FAILED tests/test_package_hygiene.py::test_dify_guide_and_notices_exist - Ass...
+FAILED tests/test_package_hygiene.py::test_requirements_files_are_ranged_not_open
+FAILED tests/test_package_hygiene.py::test_no_personal_or_company_data_in_repo
+19 failed, 3 passed in 1.13s
+==============================================================================
+[2026-12-02T04:13:40] RED  slice=s10b-dify-adapter  pytest_exit=4
+args: tests/test_api.py::test_dify_retrieval_adapter_shape_scope_and_threshold
+
+=================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_api.py ______________________
+.venv\Lib\site-packages\_pytest\python.py:528: in importtestmodule
+    mod = import_path(
+.venv\Lib\site-packages\_pytest\pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+<PYTHON_HOME>\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1398: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:176: in exec_module
+    source_hash, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:339: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<PYTHON_HOME>\Lib\ast.py:46: in parse
+    return compile(source, filename, mode, flags,
+E     File "<PROJECT_ROOT>\tests\test_api.py", line 414
+E       (d / "motor.md").write_text("# Motor
+E                                   ^
+E   SyntaxError: unterminated string literal (detected at line 414)
+=========================== short test summary info ===========================
+ERROR tests/test_api.py
+1 error in 0.15s
+ERROR: found no collectors for <PROJECT_ROOT>\tests\test_api.py::test_dify_retrieval_adapter_shape_scope_and_threshold
+
+==============================================================================
+[2026-12-02T04:13:55] RED  slice=s10b-dify-adapter  pytest_exit=1
+args: tests/test_api.py::test_dify_retrieval_adapter_shape_scope_and_threshold
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   assert 404 == 200
+     +  where 404 = <Response [404 Not Found]>.status_code
+<PROJECT_ROOT>\tests\test_api.py:419: assert 404 == 200
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_dify_retrieval_adapter_shape_scope_and_threshold
+1 failed in 0.78s

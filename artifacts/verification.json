@@ -1,0 +1,396 @@
+{
+ "base_url": "http://127.0.0.1:62384",
+ "tmp": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx",
+ "capabilities": {
+  "parsers": {
+   "txt": true,
+   "md": true,
+   "html": true,
+   "json": true,
+   "csv": true,
+   "xml": true,
+   "docx": true,
+   "pptx": true,
+   "xlsx": true,
+   "hwpx": true,
+   "pdf": true,
+   "hwp": false
+  },
+  "connectors": {
+   "local_folder": true,
+   "public_web": true,
+   "authenticated_web": true,
+   "webdav": true,
+   "ftp": true,
+   "google_drive": true,
+   "email": true,
+   "sql": true
+  },
+  "embedding": {
+   "active": "hash",
+   "available": {
+    "hash": true,
+    "sentence-transformers": false
+   }
+  },
+  "vector": {
+   "active": "sqlite",
+   "available": {
+    "sqlite": true,
+    "chroma": false
+   }
+  },
+  "credentials": {
+   "backend": "dpapi",
+   "dpapi_available": true
+  },
+  "mcp": {
+   "available": true,
+   "dependency_installed": true
+  }
+ },
+ "first_job_stats": {
+  "discovered": 12,
+  "new": 12,
+  "updated": 0,
+  "metadata_only": 0,
+  "unchanged": 0,
+  "deleted": 0,
+  "deleted_candidate": 0,
+  "queued": 12,
+  "processed": 12,
+  "failed": 0,
+  "deferred": 0,
+  "remaining": 0,
+  "chunks": 13,
+  "bytes": 2548,
+  "duplicates": 0,
+  "excluded": 0,
+  "skipped": 0,
+  "verification_failed": 0,
+  "auth_expired": false,
+  "budget_reached": false,
+  "checkpoint": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\winding_guide.md",
+  "next_run": null,
+  "estimated_runs": null,
+  "elapsed_seconds": 0.511
+ },
+ "generated": "2026-12-02 09:55:17",
+ "duration_sec": 34.0,
+ "python": "3.14.3",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "checks_passed": 53,
+ "checks_failed": 9,
+ "checks": [
+  {
+   "name": "scripts\\install.ps1 installs the package and runs init",
+   "ok": true,
+   "detail": "ata\\Local\\Temp\\lrh_live_000pxxvx\\data\\secrets\\read_api_key.txt (keep it private; the key is not printed)\n\nDone. Next steps:\n  1. edit .env: set LRH_ALLOWED_ROOTS to the folders the server may read\n  2. .venv\\Scripts\\raghub.exe admin create\n  3. scripts\\start.cmd and open http://127.0.0.1:8792/admin\n"
+  },
+  {
+   "name": "install/init output does not print the keys",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "init is idempotent and keeps the key files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scripts\\start.ps1 starts the real server",
+   "ok": true,
+   "detail": "Local RAG Hub is running at http://127.0.0.1:62384/admin\n"
+  },
+  {
+   "name": "pid file written",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "scripts\\health_check.ps1 exit 0",
+   "ok": true,
+   "detail": "health: ok (version 0.1.0); ready: True; needs_setup: True\n"
+  },
+  {
+   "name": "/health without auth",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/ready ready and key setup done",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "UI served with Korean title",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "security headers on UI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "API without key -> 401",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "read key cannot create source (403)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "foreign Host header rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "credential backend on this PC is DPAPI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "create source",
+   "ok": true,
+   "detail": "{\"id\":\"src_1cb45d7a68\",\"name\":\"knowledge-base\",\"type\":\"local_folder\",\"enabled\":true,\"collection\":\"default\",\"endpoint\":\"C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\lrh_live_000pxxvx\\\\files\\\\kb\",\"credential_id\":null,\"include\":[],\"exclude\":[],\"file_types\":[\"txt\",\"md\",\"html\",\"csv\",\"json\",\"xml\",\"docx\",\"pptx\""
+  },
+  {
+   "name": "secret in config rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "path outside allowed roots rejected at test time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connection test ok",
+   "ok": true,
+   "detail": "{'ok': True, 'status': 'ok', 'message': 'folder is readable, 12 matching file(s)', 'warnings': [], 'details': {'files': 12, 'root': 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\lrh_live_000pxxvx\\\\files\\\\kb'}}"
+  },
+  {
+   "name": "preview lists documents without content",
+   "ok": false,
+   "detail": "12"
+  },
+  {
+   "name": "first index job succeeded with 11 new documents",
+   "ok": false,
+   "detail": "{'id': 'job_3714cb15ca51', 'source_id': 'src_1cb45d7a68', 'kind': 'index', 'status': 'succeeded', 'trigger': 'manual', 'created_at': 1796172901.025992, 'started_at': 1796172901.0283422, 'finished_at': 1796172901.5413547, 'stats': {'discovered': 12, 'new': 12, 'updated': 0, 'metadata_only': 0, 'uncha"
+  },
+  {
+   "name": "job log has every pipeline stage",
+   "ok": true,
+   "detail": "['chunk', 'discover', 'embedding', 'fetch', 'hash', 'index', 'normalize', 'parse', 'provenance']"
+  },
+  {
+   "name": "event polling since_id returns nothing new",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "search keyword finds the winding guide with citation",
+   "ok": true,
+   "detail": "{'source_id': 'src_1cb45d7a68', 'source_name': 'knowledge-base', 'document_id': 12, 'chunk_id': 12, 'title': 'Winding guide', 'location': 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\lrh_live_000pxxvx\\\\files\\\\kb\\\\winding_guide.md', 'page_section': 'Winding guide', 'collected_at': 1796172901.5309174, 'mo"
+  },
+  {
+   "name": "search similarity finds the winding guide with citation",
+   "ok": true,
+   "detail": "{'source_id': 'src_1cb45d7a68', 'source_name': 'knowledge-base', 'document_id': 12, 'chunk_id': 12, 'title': 'Winding guide', 'location': 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\lrh_live_000pxxvx\\\\files\\\\kb\\\\winding_guide.md', 'page_section': 'Winding guide', 'collected_at': 1796172901.5309174, 'mo"
+  },
+  {
+   "name": "search hybrid finds the winding guide with citation",
+   "ok": true,
+   "detail": "{'source_id': 'src_1cb45d7a68', 'source_name': 'knowledge-base', 'document_id': 12, 'chunk_id': 12, 'title': 'Winding guide', 'location': 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\lrh_live_000pxxvx\\\\files\\\\kb\\\\winding_guide.md', 'page_section': 'Winding guide', 'collected_at': 1796172901.5309174, 'mo"
+  },
+  {
+   "name": "hybrid is default mode",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Korean keyword search",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "format report.docx indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\report.docx"
+  },
+  {
+   "name": "format deck.pptx indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\deck.pptx"
+  },
+  {
+   "name": "format sheet.xlsx indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\sheet.xlsx"
+  },
+  {
+   "name": "format hangul.hwpx indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\hangul.hwpx"
+  },
+  {
+   "name": "format manual.pdf indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\manual.pdf"
+  },
+  {
+   "name": "format config.xml indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\config.xml"
+  },
+  {
+   "name": "format data.json indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\data.json"
+  },
+  {
+   "name": "format page.html indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\page.html"
+  },
+  {
+   "name": "format table.csv indexed and searchable",
+   "ok": true,
+   "detail": "C:\\Users\\admin\\AppData\\Local\\Temp\\lrh_live_000pxxvx\\files\\kb\\table.csv"
+  },
+  {
+   "name": "script/nav text of html not indexed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second run: everything unchanged",
+   "ok": false,
+   "detail": "{'discovered': 12, 'new': 0, 'updated': 0, 'metadata_only': 0, 'unchanged': 12, 'deleted': 0, 'deleted_candidate': 0, 'queued': 0, 'processed': 0, 'failed': 0, 'deferred': 0, 'remaining': 0, 'chunks': 0, 'bytes': 0, 'duplicates': 0, 'excluded': 0, 'skipped': 0, 'verification_failed': 0, 'auth_expire"
+  },
+  {
+   "name": "modified file -> updated, removed file -> deleted",
+   "ok": false,
+   "detail": "{'discovered': 11, 'new': 0, 'updated': 1, 'metadata_only': 0, 'unchanged': 10, 'deleted': 0, 'deleted_candidate': 1, 'queued': 1, 'processed': 1, 'failed': 0, 'deferred': 0, 'remaining': 0, 'chunks': 1, 'bytes': 78, 'duplicates': 0, 'excluded': 0, 'skipped': 0, 'verification_failed': 0, 'auth_expir"
+  },
+  {
+   "name": "new text searchable, old text and removed file gone",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "verify_source is a dry run with provenance scope note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "status counts",
+   "ok": false,
+   "detail": "{'version': '0.1.0', 'sources': 2, 'documents': 12, 'chunks': 12, 'jobs': {'queued': 0, 'running': 0, 'succeeded': 3, 'partial': 0, 'failed': 0, 'cancelled': 0}, 'schedules': 0, 'channels': 0, 'disk_free_mb': 166918, 'recent_jobs': [{'id': 'job_bf9fb1a7c779', 'source_id': 'src_1cb45d7a68', 'kind': '"
+  },
+  {
+   "name": "credential created, response has no value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "credential list has no value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "DPAPI file exists and has no plaintext",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sqlite DB (+wal) has no plaintext secret or API key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "webhook channel created (HTTP url gets a warning)",
+   "ok": true,
+   "detail": "{\"id\":\"ch_7dd379e3\",\"name\":\"local-hook\",\"type\":\"webhook\",\"enabled\":true,\"config\":{\"url\":\"http://127.0.0.1:62385/hook\",\"hmac_credential_id\":\"cred_9e080098d5ac\"},\"credential_id\":null,\"triggers\":[\"failed\",\"recovered\"],\"min_severity\":\"info\",\"cooldown_sec\":1,\"rate_limit_per_hour\":30,\"retries\":2,\"created_"
+  },
+  {
+   "name": "real test send reaches the local receiver",
+   "ok": true,
+   "detail": "{'dry_run': False, 'status': 'sent', 'channel_id': 'ch_7dd379e3', 'detail': 'HTTP 200'}"
+  },
+  {
+   "name": "webhook HMAC signature verifies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "telegram dry-run masks the bot token and sends nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "email dry-run sends nothing and hides secrets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "failing job -> failed status with clear reason",
+   "ok": true,
+   "detail": "{'id': 'job_14a863655a2e', 'source_id': 'src_1cb45d7a68', 'kind': 'index', 'status': 'failed', 'trigger': 'manual', 'created_at': 1796172904.5988145, 'started_at': 1796172904.6005402, 'finished_at': 1796172904.6056821, 'stats': {'discovered': 0, 'new': 0, 'updated': 0, 'metadata_only': 0, 'unchanged"
+  },
+  {
+   "name": "failed event delivered to the local receiver",
+   "ok": true,
+   "detail": "[{'app': 'local-rag-hub', 'type': 'failed', 'severity': 'error', 'source': {'id': 'src_1cb45d7a68', 'name': 'knowledge-base'}, 'job_id': 'job_14a863655a2e', 'summary': 'job failed: 0 new, 0 updated, 0 failed', 'stats': {'discovered': 0, 'new': 0, 'updated': 0, 'metadata_only': 0, 'unchanged': 0, 'de"
+  },
+  {
+   "name": "recovery event delivered after the fix",
+   "ok": true,
+   "detail": "succeeded"
+  },
+  {
+   "name": "notification payloads contain no secrets or document text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "notification log recorded sent + dry_run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "schedule created with next_run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid cron rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "logs are redacted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "log export txt/json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skill client script searches the live server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skill client health",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

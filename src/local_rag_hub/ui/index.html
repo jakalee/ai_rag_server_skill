@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Local RAG Hub 관리 콘솔</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <h1>Local RAG Hub</h1>
+      <p class="muted">로컬 터미널에서 만든 관리자 계정으로 로그인하세요.</p>
+      <p id="bootstrap-hint" class="notice hidden">최초 로그인: <strong>admin / admin</strong> · 로그인 즉시 새 비밀번호를 설정해야 합니다.</p>
+      <label for="login-name">사용자명</label>
+      <input id="login-name" autocomplete="username" required>
+      <label for="login-password">비밀번호</label>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary">로그인</button>
+      <a id="recover-link" class="hidden" href="/recover">비밀번호 재설정</a>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="bootstrap" class="login hidden">
+    <form id="bootstrap-form" class="login-card" autocomplete="off">
+      <h1>새 비밀번호 설정</h1>
+      <p class="notice">기본 비밀번호 admin은 계속 사용할 수 없습니다. 12자 이상의 새 비밀번호로 변경하세요.</p>
+      <label for="bootstrap-password">새 비밀번호</label>
+      <input id="bootstrap-password" type="password" minlength="12" autocomplete="new-password" required>
+      <label for="bootstrap-confirm">새 비밀번호 확인</label>
+      <input id="bootstrap-confirm" type="password" minlength="12" autocomplete="new-password" required>
+      <button class="primary" type="submit">비밀번호 변경 후 로그인</button>
+      <p id="bootstrap-error" class="error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="recovery" class="login hidden">
+    <form id="recovery-form" class="login-card">
+      <h1>비밀번호 재설정</h1>
+      <label for="recovery-name">사용자명</label>
+      <input id="recovery-name" autocomplete="username" required>
+      <button type="button" id="request-code">이메일로 인증번호 요청</button>
+      <label for="reset-code">8자리 인증번호</label>
+      <input id="reset-code" inputmode="numeric" maxlength="8" autocomplete="one-time-code" required>
+      <label for="reset-password">새 비밀번호</label>
+      <input id="reset-password" type="password" minlength="12" autocomplete="new-password" required>
+      <button class="primary" type="submit">비밀번호 변경</button>
+      <p id="reset-message" role="status"></p>
+      <a href="/login">로그인으로 돌아가기</a>
+    </form>
+  </div>
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">LRH</span> Local RAG Hub</div>
+      <nav id="nav" aria-label="메뉴">
+        <button type="button" data-tab="dashboard">대시보드</button>
+        <button type="button" data-tab="sources">Sources</button>
+        <button type="button" data-tab="collections">Collections</button>
+        <button type="button" data-tab="jobs">Jobs</button>
+        <button type="button" data-tab="search">Search Lab</button>
+        <button type="button" data-tab="schedules">Schedules</button>
+        <button type="button" data-tab="notifications">Notifications</button>
+        <button type="button" data-tab="credentials">Credentials</button>
+        <button type="button" data-tab="settings">Settings</button>
+        <button type="button" data-tab="help">도움말 / 매뉴얼</button>
+      </nav>
+      <div class="sidefoot">
+        <div id="whoami" class="muted"></div>
+        <button type="button" id="logout" class="ghost">로그아웃</button>
+      </div>
+    </aside>
+    <main id="main" aria-live="polite"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/ui/app.js?v=20261202-mcp1"></script>
+</body>
+</html>

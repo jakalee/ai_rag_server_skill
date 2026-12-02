@@ -1,0 +1,180 @@
+==============================================================================
+[2026-12-02T03:34:11] GREEN  slice=s1-config-security-credentials  pytest_exit=0
+args: tests/test_security.py
+............................                                             [100%]
+28 passed in 0.20s
+==============================================================================
+[2026-12-02T03:35:50] GREEN  slice=s2-db-sources-collections  pytest_exit=1
+args: tests/test_store.py
+......................F......................                            [100%]
+================================== FAILURES ===================================
+E   assert 'v' not in '{"id": "src...rnings": []}'
+
+      'v' is contained here:
+      ?           ^^
+        json", "csv", "xml", "pdf", "docx", "pptx", "xlsx", "hwpx", "hwp"], "schedule": null, "provenance": {"trust_level": "general", "verification_policy": "basic", "publisher": "", "allowed_publishers": [], "exclude_failed": false, "deletion_policy": "remove"}, "config": {}, "created_at": 1796150150.3129828, "updated_at": 1796150150.3129828, "last_job_id": null, "last_status": null, "warnings": []}
+      ?           ^^^
+<PROJECT_ROOT>\tests\test_store.py:114: assert 'v' not in '{"id": "src...rnings": []}'
+=========================== short test summary info ===========================
+FAILED tests/test_store.py::test_credential_reference_must_exist - assert 'v'...
+1 failed, 44 passed in 1.64s
+==============================================================================
+[2026-12-02T03:35:59] GREEN  slice=s2-db-sources-collections  pytest_exit=0
+args: tests/test_store.py
+.............................................                            [100%]
+45 passed in 1.59s
+==============================================================================
+[2026-12-02T03:38:24] GREEN  slice=s3-parsing-chunking-embedding-verification  pytest_exit=0
+args: tests/test_parsing.py
+...........................                                              [100%]
+27 passed in 0.19s
+==============================================================================
+[2026-12-02T03:44:13] GREEN  slice=s4-connectors  pytest_exit=0
+args: tests/test_connectors.py
+........s.......................................                         [100%]
+47 passed, 1 skipped in 0.53s
+==============================================================================
+[2026-12-02T03:46:47] GREEN  slice=s5-pipeline-search  pytest_exit=1
+args: tests/test_pipeline_search.py
+...............FF........                                                [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert ('Motor winding' == 'motor.md'
+
+      - motor.md
+      + Motor winding)
+<PROJECT_ROOT>\tests\test_pipeline_search.py:288: AssertionError: assert ('Motor winding' == 'motor.md'
+E   AssertionError: assert '권선 설계' == 'korean.md'
+
+      - korean.md
+      + 권선 설계
+<PROJECT_ROOT>\tests\test_pipeline_search.py:297: AssertionError: assert '권선 설계' == 'korean.md'
+=========================== short test summary info ===========================
+FAILED tests/test_pipeline_search.py::test_keyword_search_bm25_and_citation
+FAILED tests/test_pipeline_search.py::test_keyword_korean_trigram_and_short_terms
+2 failed, 23 passed in 1.91s
+==============================================================================
+[2026-12-02T03:46:57] GREEN  slice=s5-pipeline-search  pytest_exit=0
+args: tests/test_pipeline_search.py
+.........................                                                [100%]
+25 passed in 1.75s
+==============================================================================
+[2026-12-02T03:59:22] GREEN  slice=s6b-redact-regex-performance  pytest_exit=0
+args: tests/test_security.py
+.............................                                            [100%]
+29 passed in 0.16s
+==============================================================================
+[2026-12-02T03:59:26] GREEN  slice=s6-jobs-logs-schedules  pytest_exit=0
+args: tests/test_jobs.py
+................................                                         [100%]
+32 passed in 3.09s
+==============================================================================
+[2026-12-02T04:01:37] GREEN  slice=s7-notifications  pytest_exit=1
+args: tests/test_notifications.py
+.........................F......                                         [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert ['sent', 'sup... 'suppressed'] == ['sent', 'sen...rate_limited']
+
+      At index 1 diff: 'suppressed' != 'sent'
+      Use -v to get more diff
+<PROJECT_ROOT>\tests\test_notifications.py:262: AssertionError: assert ['sent', 'sup... 'suppressed'] == ['sent', 'sen...rate_limited']
+=========================== short test summary info ===========================
+FAILED tests/test_notifications.py::test_rate_limit_per_hour - AssertionError...
+1 failed, 31 passed in 1.92s
+==============================================================================
+[2026-12-02T04:02:18] GREEN  slice=s7-notifications  pytest_exit=0
+args: tests/test_notifications.py
+................................                                         [100%]
+32 passed in 1.89s
+==============================================================================
+[2026-12-02T04:07:35] GREEN  slice=s8-api-ui  pytest_exit=0
+args: tests/test_api.py
+.................................                                        [100%]
+33 passed in 3.92s
+==============================================================================
+[2026-12-02T04:09:51] GREEN  slice=s9-cli-mcp  pytest_exit=1
+args: tests/test_cli_mcp.py
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+The above exception was the direct cause of the following exception:
+E   mcp.server.mcpserver.exceptions.ToolError: Error executing tool list_sources: 2 validation errors for list_sourcesArguments
+    args
+      Field required [type=missing, input_value={}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+During handling of the above exception, another exception occurred:
+E   local_rag_hub.mcp_server.McpToolError: 2 validation errors for list_sourcesArguments
+    args
+      Field required [type=missing, input_value={}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+<PROJECT_ROOT>\src\local_rag_hub\mcp_server.py:161: local_rag_hub.mcp_server.McpToolError: 2 validation errors for list_sourcesArguments
+E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for run_indexArguments
+    args
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+The above exception was the direct cause of the following exception:
+E   mcp.server.mcpserver.exceptions.ToolError: Error executing tool run_index: 2 validation errors for run_indexArguments
+    args
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+During handling of the above exception, another exception occurred:
+E   local_rag_hub.mcp_server.McpToolError: 2 validation errors for run_indexArguments
+    args
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+    kwargs
+      Field required [type=missing, input_value={'source_id': 'src_93df0fe371'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.14/v/missing
+<PROJECT_ROOT>\src\local_rag_hub\mcp_server.py:161: local_rag_hub.mcp_server.McpToolError: 2 validation errors for run_indexArguments
+E   assert 'not found' in "2 validation errors for get_jobarguments\nargs\n  field required [type=missing, input_value={'job_id': 'job_missing'}...ob_id': 'job_missing'}, input_type=dict]\n    for further information visit https://errors.pydantic.dev/2.14/v/missing"
+     +  where "2 validation errors for get_jobarguments\nargs\n  field required [type=missing, input_value={'job_id': 'job_missing'}...ob_id': 'job_missing'}, input_type=dict]\n    for further information visit https://errors.pydantic.dev/2.14/v/missing" = <built-in method lower of str object at 0x00000250437D7CF0>()
+     +    where <built-in method lower of str object at 0x00000250437D7CF0> = "2 validation errors for get_jobArguments\nargs\n  Field required [type=missing, input_value={'job_id': 'job_missing'}...ob_id': 'job_missing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing".lower
+     +      where "2 validation errors for get_jobArguments\nargs\n  Field required [type=missing, input_value={'job_id': 'job_missing'}...ob_id': 'job_missing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing" = str(McpToolError("2 validation errors for get_jobArguments\nargs\n  Field required [type=missing, input_value={'job_id': '...b_id': 'job_missing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"))
+     +        where McpToolError("2 validation errors for get_jobArguments\nargs\n  Field required [type=missing, input_value={'job_id': '...b_id': 'job_missing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing") = <ExceptionInfo McpToolError("2 validation errors for get_jobArguments\nargs\n  Field required [type=missing, input_val...ob_missing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing") tblen=3>.value
+<PROJECT_ROOT>\tests\test_cli_mcp.py:185: assert 'not found' in "2 validation errors for get_jobarguments\nargs\n  field required [type=missing, input_value={'job_id': 'job_missing'}...ob_id': 'job_missing'}, input_type=dict]\n    for further information visit https://errors.pydantic.dev/2.14/v/missing"
+=========================== short test summary info ===========================
+FAILED tests/test_cli_mcp.py::test_admin_flow_list_index_job_search_verify - ...
+FAILED tests/test_cli_mcp.py::test_read_key_can_search_but_not_execute - loca...
+FAILED tests/test_cli_mcp.py::test_tool_errors_are_clear_and_secret_free - as...
+3 failed, 12 passed in 2.38s
+==============================================================================
+[2026-12-02T04:10:01] GREEN  slice=s9-cli-mcp  pytest_exit=0
+args: tests/test_cli_mcp.py
+...............                                                          [100%]
+15 passed in 2.76s
+==============================================================================
+[2026-12-02T04:14:07] GREEN  slice=s10b-dify-adapter  pytest_exit=0
+args: tests/test_api.py
+..................................                                       [100%]
+34 passed in 4.16s
+==============================================================================
+[2026-12-02T04:14:46] GREEN  slice=s10-skill-scripts-docs  pytest_exit=1
+args: tests/test_package_hygiene.py
+.............F........                                                   [100%]
+================================== FAILURES ===================================
+E   assert (('<Task' in '��<\x00?\x00x\x00m\x00l\x00 \x00v\x00e\x00r\x00s\x00i\x00o\x00n\x00=\x00"\x001\x00.\x000\x00"\x00 \x00e\x00n\x00c\x00...n\x00 \x00 \x00<\x00/\x00A\x00c\x00t\x00i\x00o\x00n\x00s\x00>\x00\n\x00<\x00/\x00T\x00a\x00s\x00k\x00>\x00\n\x00\n\x00') or 'start.ps1' in '��<\x00?\x00x\x00m\x00l\x00 \x00v\x00e\x00r\x00s\x00i\x00o\x00n\x00=\x00"\x001\x00.\x000\x00"\x00 \x00e\x00n\x00c\x00...n\x00 \x00 \x00<\x00/\x00A\x00c\x00t\x00i\x00o\x00n\x00s\x00>\x00\n\x00<\x00/\x00T\x00a\x00s\x00k\x00>\x00\n\x00\n\x00')
+<PROJECT_ROOT>\tests\test_package_hygiene.py:105: assert (('<Task' in '��<\x00?\x00x\x00m\x00l\x00 \x00v\x00e\x00r\x00s\x00i\x00o\x00n\x00=\x00"\x001\x00.\x000\x00"\x00 \x00e\x00n\x00c\x00...n\x00 \x00 \x00<\x00/\x00A\x00c\x00t\x00i\x00o\x00n\x00s\x00>\x00\n\x00<\x00/\x00T\x00a\x00s\x00k\x00>\x00\n\x00\n\x00') or 'start.ps1' in '��<\x00?\x00x\x00m\x00l\x00 \x00v\x00e\x00r\x00s\x00i\x00o\x00n\x00=\x00"\x001\x00.\x000\x00"\x00 \x00e\x00n\x00c\x00...n\x00 \x00 \x00<\x00/\x00A\x00c\x00t\x00i\x00o\x00n\x00s\x00>\x00\n\x00<\x00/\x00T\x00a\x00s\x00k\x00>\x00\n\x00\n\x00')
+=========================== short test summary info ===========================
+FAILED tests/test_package_hygiene.py::test_register_task_writes_xml_without_registering
+1 failed, 21 passed in 3.54s
+==============================================================================
+[2026-12-02T04:14:57] GREEN  slice=s10-skill-scripts-docs  pytest_exit=0
+args: tests/test_package_hygiene.py
+......................                                                   [100%]
+22 passed in 3.40s
